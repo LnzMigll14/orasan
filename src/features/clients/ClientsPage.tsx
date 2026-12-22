@@ -85,11 +85,11 @@ export function ClientsPage() {
                 <span className="text-right text-label tabular-nums">
                   <span className="block">
                     <span className="text-text-muted">Unbilled </span>
-                    <span className="font-bold">{formatMoney(unbilledMinor, client.currency, "narrow")}</span>
+                    <span className="font-bold">{formatMoney(unbilledMinor, client.currency)}</span>
                   </span>
                   {outstanding.amountMinor > 0 && (
                     <span className={`block font-bold ${outstanding.overdueMinor ? "text-overdue" : ""}`}>
-                      {formatMoney(outstanding.amountMinor, client.currency, "narrow")} {outstanding.overdueMinor ? "overdue" : "owed"}
+                      {formatMoney(outstanding.amountMinor, client.currency)} {outstanding.overdueMinor ? "overdue" : "owed"}
                     </span>
                   )}
                 </span>

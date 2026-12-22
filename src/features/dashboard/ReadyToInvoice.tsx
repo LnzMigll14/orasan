@@ -36,7 +36,7 @@ export function ReadyToInvoice({ data }: { data: AppData }) {
       ) : (
         <ul className="mt-2 divide-y divide-border">
           {rows.map(({ client, minutes, entries, amountMinor }) => {
-            const amount = formatMoney(amountMinor, client.currency, "narrow");
+            const amount = formatMoney(amountMinor, client.currency);
             return (
               <li key={client.id} className="flex items-center gap-3 py-3">
                 <span

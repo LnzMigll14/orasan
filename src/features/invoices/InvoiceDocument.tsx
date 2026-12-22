@@ -1,4 +1,5 @@
 import { Copy } from "lucide-react";
+import { acceptsCurrency } from "../../data/selectors";
 import type { Currency, InvoiceLine, InvoiceStatus, Payment, PaymentMethod, Profile } from "../../data/types";
 import { copyText } from "../../shared/hooks";
 import { formatInvoiceDate } from "../../shared/FormatInvoiceDate";
@@ -36,7 +37,7 @@ const hours = (minutes: number) => `${Number((minutes / 60).toFixed(2))} h`;
 /** The invoice as the client sees it: a light paper document, always in English. */
 export function InvoiceDocument(props: InvoiceDocumentProps) {
   const { profile, number, status, currency, issuedOn, dueOn, billedTo, lines, totalMinor, payment, copyable } = props;
-  const methods = props.paymentMethods.filter((method) => method.enabled && method.currency === currency);
+  const methods = props.paymentMethods.filter((method) => method.enabled && acceptsCurrency(method, currency));
   const { label, icon: StatusIcon } = invoiceStatusStyles[status];
 
   return (

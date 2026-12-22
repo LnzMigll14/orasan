@@ -9,6 +9,7 @@ import {
 import { Link, NavLink, useLocation } from "react-router";
 import { Logo } from "../../shared/components/brand/Logo";
 import {
+  ArrowLeftRight,
   FileText,
   LayoutGrid,
   PanelLeftClose,
@@ -37,6 +38,7 @@ const navigation = [
   { label: "Timer", to: "/timer", icon: Timer },
   { label: "Clients", to: "/clients", icon: UsersRound },
   { label: "Invoices", to: "/invoices", icon: FileText },
+  { label: "Converter", to: "/converter", icon: ArrowLeftRight },
   { label: "Settings", to: "/settings", icon: Settings, divider: true },
 ];
 

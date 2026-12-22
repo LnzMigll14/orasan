@@ -1,6 +1,6 @@
 # Orasan
 
-Orasan is a time tracking and invoicing app in development for Filipino freelancers and virtual assistants. The planned workflow connects tracked hours, PHP or USD invoices, and manual payment records.
+Orasan is a time tracking and invoicing app in development for Filipino freelancers and virtual assistants. The planned workflow connects tracked hours, invoices in PHP, USD and nine other currencies, and manual payment records.
 
 The current frontend uses React, Vite, TypeScript, Tailwind CSS v4, and React Router. It covers the full loop: first-time setup, the timer, clients and projects, invoices (build, send, mark as paid, public page, print to PDF), settings, and JSON export and import. A design token reference lives at `/styleguide`.
 
@@ -43,6 +43,8 @@ npm run dev
 ```
 
 Open the local URL printed by Vite.
+
+Run `npm test` for the money and exchange-rate tests.
 
 Run `npm run typecheck` to check types without building. The production build runs that check before bundling the app.
 

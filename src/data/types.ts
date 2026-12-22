@@ -1,8 +1,9 @@
 // The shape of everything Orasan stores. Bump DATA_VERSION and add a migration in
 // migrations.ts whenever this shape changes.
 
-export type Currency = "PHP" | "USD";
-export const currencies: readonly Currency[] = ["PHP", "USD"];
+// Amounts are stored in hundredths, so currencies without cents (JPY, KRW) need more work first.
+export const currencies = ["PHP", "USD", "EUR", "GBP", "AUD", "CAD", "NZD", "SGD", "HKD", "AED", "CHF"] as const;
+export type Currency = (typeof currencies)[number];
 
 export type Profile = {
   name: string;
@@ -44,7 +45,7 @@ export type Client = {
   contact: string;
   email: string;
   currency: Currency;
-  /** Hourly rate in centavos or cents. */
+  /** Hourly rate in hundredths (centavos, cents). */
   rateMinor: number;
   createdAt: string;
 };

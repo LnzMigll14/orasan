@@ -15,7 +15,7 @@ export function InvoiceTable({ invoices, today, label }: { invoices: readonly In
             <Link to={`/invoices/${invoice.id}`} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 py-3">
               <span className="truncate font-semibold">{invoice.number}</span>
               <span className="text-right font-bold tabular-nums">
-                {formatMoney(invoice.totalMinor, invoice.currency, "narrow")}
+                {formatMoney(invoice.totalMinor, invoice.currency)}
               </span>
               <span className="truncate text-label text-text-muted">
                 {invoice.billedTo.name} · due {formatInvoiceDate(invoice.dueOn)}
@@ -66,7 +66,7 @@ export function InvoiceTable({ invoices, today, label }: { invoices: readonly In
                   <StatusChip status={invoiceStatus(invoice, today)} />
                 </td>
                 <td className="whitespace-nowrap px-5 py-4 text-right font-semibold tabular-nums">
-                  {formatMoney(invoice.totalMinor, invoice.currency, "narrow")}
+                  {formatMoney(invoice.totalMinor, invoice.currency)}
                 </td>
               </tr>
             ))}

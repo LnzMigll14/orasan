@@ -27,15 +27,15 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Manila",
 });
 
-/** The biggest currency leads; the other follows as "and $141". Currencies are never added together. */
+/** PHP leads when there is any; the others follow as "and $141". Currencies are never added together. */
 function splitTotals(totals: Partial<Record<Currency, number>>, fallback: Currency) {
   const entries = (Object.entries(totals) as [Currency, number][]).filter(([, amount]) => amount > 0);
-  // PHP and USD aren't comparable, so lead with PHP when both exist (most users bill in pesos).
+  // Currencies aren't comparable, so lead with PHP when it exists (most users bill in pesos).
   entries.sort(([a], [b]) => (a === "PHP" ? -1 : b === "PHP" ? 1 : 0));
   const [first, ...rest] = entries;
   return {
-    main: formatMoney(first?.[1] ?? 0, first?.[0] ?? fallback, "narrow"),
-    rest: rest.map(([currency, amount]) => formatMoney(amount, currency, "narrow")),
+    main: formatMoney(first?.[1] ?? 0, first?.[0] ?? fallback),
+    rest: rest.map(([currency, amount]) => formatMoney(amount, currency)),
   };
 }
 
