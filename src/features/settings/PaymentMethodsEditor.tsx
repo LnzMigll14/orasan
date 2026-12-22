@@ -23,7 +23,7 @@ export function PaymentMethodsEditor({
           <div className="flex items-center justify-between gap-3">
             <p className="text-body font-bold">
               {method.label}{" "}
-              <span className="text-label font-medium text-text-muted">{method.currency} invoices</span>
+              <span className="text-label font-medium text-text-muted">{method.currency === "PHP" ? "PHP" : "Non-peso"} invoices</span>
             </p>
             <Switch
               label={`Accept ${method.label}`}

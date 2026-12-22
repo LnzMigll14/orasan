@@ -24,7 +24,7 @@ const day: Check = (v, p, e) => {
   if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) e.push(`${p} must be a date (YYYY-MM-DD)`);
 };
 const currency: Check = (v, p, e) => {
-  if (!currencies.includes(v as never)) e.push(`${p} must be PHP or USD`);
+  if (!currencies.includes(v as never)) e.push(`${p} must be one of ${currencies.join(", ")}`);
 };
 const nullable = (check: Check): Check => (v, p, e) => {
   if (v !== null) check(v, p, e);

@@ -105,7 +105,7 @@ export function InvoiceTracker({ data, today }: { data: AppData; today: string }
                       <StatusChip status={status} />
                     </td>
                     <td className="whitespace-nowrap px-4 py-4 text-right font-bold tabular-nums">
-                      {formatMoney(invoice.totalMinor, invoice.currency, "narrow")}
+                      {formatMoney(invoice.totalMinor, invoice.currency)}
                     </td>
                   </tr>
                 ))}

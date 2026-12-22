@@ -56,7 +56,7 @@ export function AppLayout() {
 /** Names each app screen in the tab title and keeps it out of search results. */
 function AppPageMeta({ pathname }: { pathname: string }) {
   const [section = "", detail] = pathname.split("/").filter(Boolean);
-  const titles: Record<string, string> = { timer: "Timer", clients: "Clients", invoices: "Invoices", settings: "Settings" };
+  const titles: Record<string, string> = { timer: "Timer", clients: "Clients", invoices: "Invoices", converter: "Converter", settings: "Settings" };
   let title = titles[section] ?? "Dashboard";
   if (section === "clients" && detail) title = "Client";
   if (section === "invoices" && detail) title = detail === "new" ? "New invoice" : "Invoice";

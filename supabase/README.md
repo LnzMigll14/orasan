@@ -12,7 +12,7 @@ Supabase Auth will handle email/password and Google sign-in. Supabase Storage wi
 
 ## Data and access rules
 
-- Store PHP and USD amounts as integer centavos or cents with their currency code.
+- Store amounts as integer hundredths (centavos, cents) with their currency code.
 - Store timestamped events in UTC and display them in the user's timezone. Use a date-only value for an invoice due date.
 - Void sent invoices when cancelling them and retain the records.
 - Enforce freelancer ownership with Row Level Security, and test that different users cannot access or modify each other's records.

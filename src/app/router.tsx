@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import { ClientDetailPage } from "../features/clients/ClientDetailPage";
 import { ClientsPage } from "../features/clients/ClientsPage";
+import { ConverterPage } from "../features/converter/ConverterPage";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { InvoiceBuilderPage } from "../features/invoices/InvoiceBuilderPage";
 import { InvoiceDetailPage } from "../features/invoices/InvoiceDetailPage";
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
       { path: "invoices/new", element: <InvoiceBuilderPage /> },
       { path: "invoices/:invoiceId/edit", element: <InvoiceBuilderPage /> },
       { path: "invoices/:invoiceId", element: <InvoiceDetailPage /> },
+      { path: "converter", element: <ConverterPage /> },
       { path: "settings", element: <SettingsPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],

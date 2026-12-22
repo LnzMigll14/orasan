@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { acceptsCurrency } from "../../data/selectors";
 import { markInvoicePaid, useAppData } from "../../data/store";
 import type { Invoice } from "../../data/types";
 import { Field, SelectField } from "../../shared/components/form";
@@ -27,7 +28,7 @@ export function MarkPaidDialog({ open, invoice, onClose }: Props) {
 
 function MarkPaidForm({ invoice, onClose }: { invoice: Invoice; onClose: () => void }) {
   const data = useAppData();
-  const methods = data.settings.payments.filter((method) => method.enabled && method.currency === invoice.currency);
+  const methods = data.settings.payments.filter((method) => method.enabled && acceptsCurrency(method, invoice.currency));
   const options = [
     ...methods.map((method) => ({
       id: method.id,

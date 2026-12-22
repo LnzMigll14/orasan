@@ -210,7 +210,7 @@ Tints are solid hex values (the color at 14% over surface), so Figma imports exa
 
 **The Label Rule.** Status is never color alone: every chip carries an icon and its word (Draft · file-pen, Sent · send, Paid · circle-check, Overdue · triangle-alert).
 
-**The Separate Currencies Rule.** PHP and USD are never added together. A money card shows the default currency large and the other below ("and $141").
+**The Separate Currencies Rule.** Different currencies are never added together. A money card shows one currency large and the others below ("and $141").
 
 **The Paper Rule.** Anything the client sees as a document (builder preview, invoice detail, public invoice) is drawn on paper, not on the dark layers.
 
@@ -284,4 +284,4 @@ Under `prefers-reduced-motion`, everything becomes a 120ms opacity fade, the dot
 
 **Do:** keep one amber action per view; give every status chip an icon and a word; keep the invoice on paper; use #858CA0 for small muted text; keep the timer one tap away (header pill, mobile dock).
 
-**Don't:** use #6B7286 for small text; add drop shadows to cards; use Inter, Roboto or system fonts; use glass, blur, glows or blobs; use emoji; add PHP and USD together; put Taglish in labels or anything the client sees; write marketing copy in the product.
+**Don't:** use #6B7286 for small text; add drop shadows to cards; use Inter, Roboto or system fonts; use glass, blur, glows or blobs; use emoji; add different currencies together; put Taglish in labels or anything the client sees; write marketing copy in the product.

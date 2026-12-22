@@ -32,12 +32,12 @@ Success means a user always knows how much they are owed, can bill for all of th
 
 ## Positioning
 
-Orasan is built around how Filipino freelancers actually get paid. Each user sets their own list of local and international payment methods. An invoice shows only the methods that match its currency. Peso and dollar billing work side by side in one ledger. Most global time trackers assume a card-payment processor, and most local tools skip time tracking entirely.
+Orasan is built around how Filipino freelancers actually get paid. Each user sets their own list of local and international payment methods. An invoice shows only the methods that match its currency. Peso and foreign-currency billing work side by side in one ledger. Most global time trackers assume a card-payment processor, and most local tools skip time tracking entirely.
 
 ## Operating Context
 
 - Phone first, in between tasks: the user opens the app, starts or stops the timer and leaves. Desktop is used for longer sessions like building invoices and reviewing clients.
-- One user can have USD clients and PHP clients at the same time. Every amount belongs to one currency, and USD and PHP are never added together.
+- One user can have clients in different currencies at the same time. Every amount belongs to one currency, and different currencies are never added together.
 - An invoice is sent as a link, usually pasted into chat (Messenger, Viber, Slack, email). The user also needs a PDF and a ready-to-paste message.
 - Clients pay outside the app. The user confirms the payment by hand, often after checking GCash or a bank app.
 
@@ -46,11 +46,12 @@ Orasan is built around how Filipino freelancers actually get paid. Each user set
 - **Timer:** one running timer at a time. It can be started and stopped in one action from any screen. Entries are grouped by day and show totals. A past entry can be resumed. Entries that have been billed are locked.
 - **Clients and projects:** each client has a default currency and rate, and a project can override the rate.
 - **Invoices:** built from unbilled entries, which come pre-selected by project. Statuses are draft, sent, paid and overdue. Invoice numbers follow a numbering setting. Time is rounded according to a rounding setting.
-- **Payment methods:** the user turns methods on in Settings: GCash, Maya, Bank transfer, Wise, PayPal, Payoneer. Each method that is on stores its own details (name, number or email, account). An invoice shows only the methods that are on for its currency. "Mark as paid" lets the user pick the method and enter a reference number. All payments are recorded by hand in v1, with no payment integrations.
+- **Payment methods:** the user turns methods on in Settings: GCash, Maya, Bank transfer, Wise, PayPal, Payoneer. Each method that is on stores its own details (name, number or email, account). An invoice shows only the methods that are on for its currency: GCash, Maya and bank transfer on PHP invoices; Wise, PayPal and Payoneer on every other currency. "Mark as paid" lets the user pick the method and enter a reference number. All payments are recorded by hand in v1, with no payment integrations.
+- **Converter:** live estimates between the supported currencies (PHP, USD, EUR, GBP, AUD, CAD, NZD, SGD, HKD, AED, CHF). It never changes an invoice amount.
 - **Tax:** the user can add an optional TIN, which prints on the invoice. Orasan makes no claim of BIR compliance, and v1 has no VAT or percentage-tax lines. Whether to support BIR-ready invoices later is still an open decision.
 - **Public invoice page:** no app chrome. It shows the payment details, and each detail has a copy button.
 - **Settings:** business info, payment methods, invoice numbering, time rounding, dark mode.
-- **Currency formatting:** PHP is written as ₱48,200.00 and USD as $1,250.00. Both always use two decimal places in documents, with thousands separators.
+- **Currency formatting:** PHP is written as ₱48,200.00, USD as $1,250.00 and other currencies with a distinct symbol, like A$1,250.00. All always use two decimal places in documents, with thousands separators.
 
 ## Brand Commitments
 

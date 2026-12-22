@@ -1,6 +1,6 @@
 import { addDays, billableMinutes, daysBetween, dateKey, entrySeconds } from "../shared/time";
 import { amountFor, projectRate } from "./invoicing";
-import type { AppData, Client, Currency, Invoice, InvoiceStatus, Project, TimeEntry } from "./types";
+import type { AppData, Client, Currency, Invoice, InvoiceStatus, PaymentMethod, Project, TimeEntry } from "./types";
 
 // Pure functions that derive what the screens show. Components call them with useMemo.
 
@@ -95,7 +95,12 @@ export function overdueCount(data: AppData, today: string) {
   return data.invoices.filter((invoice) => invoiceStatus(invoice, today) === "overdue").length;
 }
 
-/** Sums amounts per currency. PHP and USD are never added together. */
+/** Peso methods take pesos only. Wise, PayPal and Payoneer (stored as USD) take every other currency. */
+export function acceptsCurrency(method: PaymentMethod, currency: Currency) {
+  return (method.currency === "PHP") === (currency === "PHP");
+}
+
+/** Sums amounts per currency. Different currencies are never added together. */
 export function sumByCurrency(items: Iterable<{ currency: Currency; amountMinor: number }>) {
   const totals: Partial<Record<Currency, number>> = {};
   for (const { currency, amountMinor } of items) totals[currency] = (totals[currency] ?? 0) + amountMinor;

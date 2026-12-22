@@ -14,8 +14,8 @@ const features = [
   },
   {
     icon: Coins,
-    title: "Pesos and dollars, side by side",
-    body: "Bill foreign clients in USD and local clients in PHP. Every amount keeps its currency, so totals never mix.",
+    title: "Pesos, dollars and more, side by side",
+    body: "Bill local clients in PHP and foreign clients in USD, EUR, GBP and more. Every amount keeps its currency, so totals never mix.",
   },
   {
     icon: FileText,
@@ -31,7 +31,7 @@ const features = [
 
 const steps = [
   { title: "Track", body: "Start the timer for a client's project." },
-  { title: "Invoice", body: "Turn unbilled hours into a PHP or USD invoice." },
+  { title: "Invoice", body: "Turn unbilled hours into an invoice in your client's currency." },
   { title: "Send", body: "Save the PDF and copy a ready-made message for your client." },
   { title: "Mark as paid", body: "Record the payment method and reference number." },
 ];
@@ -130,7 +130,7 @@ export function LandingPage() {
               className="landing-hero-item max-w-xl text-title font-medium text-text-secondary md:text-headline md:font-medium"
               style={order("--rise-i", 3)}
             >
-              Track your hours, turn them into PHP or USD invoices with your GCash, Maya, bank, Wise or PayPal details, and
+              Track your hours, turn them into invoices in PHP, USD and more with your GCash, Maya, bank, Wise or PayPal details, and
               always know how much you're owed.
             </p>
             <div className="landing-hero-item flex flex-wrap items-center gap-4" style={order("--rise-i", 4)}>
@@ -226,7 +226,7 @@ export function LandingPage() {
         >
           <div>
             <h2 id="cta-title" className="text-headline">
-              Know how much you're owed, in pesos and dollars
+              Know how much you're owed, in every currency you bill
             </h2>
             <p className="mt-1 text-body text-text-secondary">Set up takes about a minute: your details, how you get paid, your first client.</p>
           </div>
